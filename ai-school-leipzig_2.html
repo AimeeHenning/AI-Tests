@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI School Leipzig</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#E8B84B;--gold-light:#F5D98A;--gold-dark:#A07820;--forest:#2D6A2D;--forest-light:#4A9A4A;--night:#0D1B3E;--night-mid:#1A2E5A;--night-light:#2A4070;--hyrule:#4B7BEC;--hyrule-light:#7BA7F7;--crimson:#C0392B;--parchment:#F5EDD0;--parchment-dark:#D4C49A;--sand:#EAD99A;--brown:#6B4226;--border:4px solid #0D1B3E;--shadow:6px 6px 0 #0D1B3E;--shadow-sm:3px 3px 0 #0D1B3E;--shadow-gold:6px 6px 0 #7A5010}
+*{box-sizing:border-box;margin:0;padding:0;image-rendering:pixelated}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--night)}::-webkit-scrollbar-thumb{background:var(--gold-dark);border:2px solid var(--night)}
+body{font-family:'Press Start 2P',monospace;background:var(--night);background-image:repeating-linear-gradient(0deg,transparent,transparent 15px,rgba(72,120,60,.06) 15px,rgba(72,120,60,.06) 16px),repeating-linear-gradient(90deg,transparent,transparent 15px,rgba(72,120,60,.06) 15px,rgba(72,120,60,.06) 16px);min-height:100vh;color:var(--parchment)}
+.btn{font-family:'Press Start 2P',monospace;font-size:8px;padding:10px 16px;border:var(--border);box-shadow:var(--shadow);cursor:pointer;text-transform:uppercase;display:inline-block;transition:transform .05s,box-shadow .05s;text-decoration:none}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #0D1B3E}
+.btn-gold{background:var(--gold);color:var(--night)}.btn-forest{background:var(--forest);color:var(--gold-light)}.btn-night{background:var(--night-mid);color:var(--gold-light);border-color:var(--gold-dark)}.btn-crimson{background:var(--crimson);color:var(--parchment)}.btn-hyrule{background:var(--hyrule);color:var(--parchment)}.btn-sm{font-size:6px;padding:6px 10px;box-shadow:var(--shadow-sm)}
+.card{background:var(--parchment);border:var(--border);box-shadow:var(--shadow-gold);padding:20px;position:relative;color:var(--night)}
+.card-header{background:var(--night-mid);color:var(--gold-light);font-size:8px;padding:8px 12px;margin:-20px -20px 16px -20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold-dark)}
+.triforce-dots{display:flex;gap:5px;align-items:center}
+.tdot{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid}
+.tdot.g{border-bottom-color:var(--gold)}.tdot.r{border-bottom-color:var(--crimson)}.tdot.b{border-bottom-color:var(--hyrule)}
+nav{background:var(--night);border-bottom:4px solid var(--gold-dark);padding:0 20px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav-logo{font-size:10px;color:var(--gold);padding:13px 0;display:flex;align-items:center;gap:10px;white-space:nowrap;text-shadow:2px 2px 0 var(--gold-dark)}
+.nav-links{display:flex;flex-wrap:wrap}
+.nav-links a{font-family:'Press Start 2P',monospace;font-size:7px;color:#8899CC;text-decoration:none;padding:13px 11px;display:flex;align-items:center;gap:5px;border-left:2px solid #1e2e50;transition:color .1s,background .1s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);background:rgba(232,184,75,.1)}
+.lang-toggle{display:flex;gap:4px}
+.lang-btn{font-family:'Press Start 2P',monospace;font-size:7px;padding:5px 8px;background:#1e2e50;color:#556;border:2px solid #2a3e6a;cursor:pointer}
+.lang-btn.active{background:var(--gold);color:var(--night);border-color:var(--gold-dark)}
+#hero{background:var(--night);border-bottom:4px solid var(--gold-dark);padding:44px 24px 52px;position:relative;overflow:hidden;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero-title{font-size:clamp(13px,2.5vw,20px);color:var(--gold);text-shadow:3px 3px 0 var(--gold-dark),6px 6px 0 rgba(0,0,0,.6);line-height:1.8;position:relative;z-index:3;margin-bottom:14px}
+.hero-sub{font-family:'VT323',monospace;font-size:clamp(18px,3vw,26px);color:#7BBFFF;margin-bottom:20px;position:relative;z-index:3}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative;z-index:3;margin-bottom:20px}
+.badge{font-size:7px;padding:6px 10px;border:2px solid;display:flex;align-items:center;gap:6px}
+.badge-gold{background:rgba(232,184,75,.15);border-color:var(--gold);color:var(--gold)}
+.badge-forest{background:rgba(45,106,45,.3);border-color:var(--forest-light);color:#8FE08F}
+.badge-hyrule{background:rgba(75,123,236,.2);border-color:var(--hyrule-light);color:var(--hyrule-light)}
+.hero-chars{display:flex;gap:24px;justify-content:center;margin-bottom:20px;position:relative;z-index:3}
+.char-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.char-label{font-size:5px;color:#445566}
+.pixel-char{display:inline-block;animation:float var(--spd,1s) infinite alternate ease-in-out}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.hearts-row{display:flex;gap:3px;align-items:center;margin-bottom:20px;position:relative;z-index:3}
+main{max-width:1100px;margin:0 auto;padding:40px 20px}
+section{margin-bottom:48px}
+.section-title{font-size:10px;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:12px;text-shadow:2px 2px 0 var(--gold-dark)}
+.section-title::before{content:'►';color:var(--gold-dark);font-size:9px}
+.section-divider{flex:1;max-width:160px;height:3px;background:repeating-linear-gradient(90deg,var(--gold-dark) 0,var(--gold-dark) 6px,transparent 6px,transparent 12px)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.about-grid,.booking-grid{grid-template-columns:1fr}}
+.stat-bar-wrap{margin-bottom:13px}
+.stat-label{font-size:6px;color:var(--brown);margin-bottom:5px}
+.stat-bar{height:14px;background:var(--parchment-dark);border:3px solid var(--brown);position:relative;overflow:hidden}
+.stat-fill{height:100%;position:absolute;left:0;top:0}
+.stat-val{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:6px;color:var(--night);font-family:'Press Start 2P',monospace;z-index:1}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:12px}
+.team-card{background:var(--sand);border:3px solid var(--brown);box-shadow:var(--shadow-sm);padding:12px;text-align:center;color:var(--night)}
+.team-name{font-size:6px;line-height:1.6;margin-top:8px}
+.team-role{font-family:'VT323',monospace;font-size:14px;color:var(--brown);margin-top:3px}
+.events-list{display:flex;flex-direction:column;gap:14px}
+.event-card{background:var(--parchment);border:var(--border);box-shadow:var(--shadow-gold);display:grid;grid-template-columns:72px 1fr auto;align-items:stretch;overflow:hidden;color:var(--night)}
+.event-date-block{background:var(--night-mid);color:var(--gold-light);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;border-right:3px solid var(--gold-dark)}
+.event-day{font-size:20px;line-height:1}
+.event-month{font-size:6px;color:var(--gold);margin-top:4px}
+.event-body{padding:14px 16px}
+.event-name{font-size:8px;margin-bottom:6px;color:var(--night)}
+.event-meta{font-family:'VT323',monospace;font-size:14px;color:#667}
+.event-desc{font-family:'VT323',monospace;font-size:13px;color:#888;margin-top:5px;line-height:1.4}
+.event-tag{font-size:6px;padding:3px 7px;border:2px solid;display:inline-flex;align-items:center;gap:4px;margin-top:6px}
+.tag-ws{background:rgba(45,106,45,.15);border-color:var(--forest-light);color:var(--forest)}
+.tag-past{background:rgba(160,120,32,.15);border-color:var(--gold-dark);color:var(--gold-dark)}
+.event-action{padding:14px 14px 14px 0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px}
+.today-badge{background:var(--crimson);color:white;font-size:6px;padding:3px 7px;border:2px solid #8B1A0E;display:inline-block;animation:blink 1.5s step-end infinite}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{margin-bottom:14px}
+.form-label{font-size:6px;display:block;margin-bottom:6px;color:var(--brown)}
+.form-input,.form-select{width:100%;font-family:'Press Start 2P',monospace;font-size:7px;padding:9px 10px;border:3px solid var(--brown);background:var(--sand);color:var(--night);outline:none;appearance:none}
+.form-input:focus{border-color:var(--gold-dark)}
+.booking-list{display:flex;flex-direction:column;gap:10px}
+.booking-item{background:var(--sand);border:3px solid var(--brown);box-shadow:var(--shadow-sm);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--night)}
+.booking-name{font-size:7px;margin-bottom:4px}
+.booking-detail{font-family:'VT323',monospace;font-size:14px;color:var(--brown)}
+.booking-status{font-size:5px;padding:4px 7px;border:2px solid var(--forest);background:rgba(45,106,45,.15);color:var(--forest);white-space:nowrap}
+.booking-status.cancelled{border-color:var(--crimson);background:rgba(192,57,43,.1);color:var(--crimson)}
+.formats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.format-card{background:var(--parchment);border:var(--border);box-shadow:var(--shadow-gold);overflow:hidden;color:var(--night)}
+.format-hdr{padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--night);background:var(--sand)}
+.format-icon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:3px solid var(--brown);background:var(--parchment);flex-shrink:0}
+.format-title{font-size:7px;line-height:1.7}
+.format-body{padding:14px 16px}
+.format-desc{font-family:'VT323',monospace;font-size:14px;color:#555;line-height:1.4}
+.notice{background:rgba(232,184,75,.12);border:3px solid var(--gold-dark);padding:11px 15px;font-family:'VT323',monospace;font-size:15px;color:var(--night);display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.feat-item{background:var(--sand);border:2px solid var(--brown);padding:12px}
+footer{background:var(--night);border-top:4px solid var(--gold-dark);color:var(--parchment);padding:30px 24px;text-align:center}
+.footer-logo{font-size:10px;color:var(--gold);margin-bottom:12px;text-shadow:2px 2px 0 var(--gold-dark)}
+.footer-text{font-family:'VT323',monospace;font-size:16px;color:#667799;line-height:1.8}
+.footer-links{display:flex;justify-content:center;gap:20px;margin-top:14px;flex-wrap:wrap}
+.footer-links a{font-size:6px;color:#445566;text-decoration:none}.footer-links a:hover{color:var(--gold)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(5,10,25,.85);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--parchment);border:var(--border);box-shadow:10px 10px 0 #000;max-width:380px;width:90%;padding:24px;color:var(--night)}
+.modal-text{font-family:'VT323',monospace;font-size:16px;color:#555;margin-bottom:20px;line-height:1.5}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--night-mid);color:var(--gold);font-size:7px;padding:12px 18px;border:3px solid var(--gold-dark);box-shadow:var(--shadow);z-index:999;display:none}
+.toast.show{display:block;animation:slideIn .2s ease}
+@keyframes slideIn{from{transform:translateX(80px);opacity:0}to{transform:translateX(0);opacity:1}}
+.blink{animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden"><defs>
+<symbol id="s-triforce" viewBox="0 0 16 16"><polygon points="8,1 13,9 3,9" fill="#E8B84B"/><polygon points="3,10 8,16 1,16" fill="#E8B84B"/><polygon points="8,16 13,10 16,16" fill="#E8B84B"/><polygon points="5,9 8,4 11,9" fill="#A07820" opacity=".5"/><polygon points="3,10 5.5,10 4,15" fill="#A07820" opacity=".4"/><polygon points="13,10 10.5,10 12,15" fill="#A07820" opacity=".4"/></symbol>
+<symbol id="s-sword" viewBox="0 0 16 16"><rect x="7" y="1" width="2" height="10" fill="#C8D8E8"/><rect x="6" y="1" width="1" height="9" fill="#9AAABB"/><rect x="4" y="7" width="8" height="2" fill="#A07820"/><rect x="5" y="8" width="6" height="1" fill="#E8B84B"/><rect x="7" y="11" width="2" height="4" fill="#6B4226"/><rect x="7" y="0" width="2" height="1" fill="#FFF"/></symbol>
+<symbol id="s-shield" viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="10" fill="#4B7BEC"/><rect x="2" y="11" width="6" height="3" fill="#4B7BEC"/><rect x="8" y="11" width="6" height="3" fill="#4B7BEC"/><rect x="6" y="14" width="4" height="2" fill="#4B7BEC"/><rect x="0" y="1" width="2" height="10" fill="#7BBFFF"/><rect x="14" y="1" width="2" height="10" fill="#2A5BAC"/><rect x="6" y="3" width="4" height="6" fill="#E8B84B"/><rect x="7" y="2" width="2" height="8" fill="#E8B84B"/></symbol>
+<symbol id="s-scroll" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="13" fill="#F5EDD0"/><rect x="1" y="2" width="2" height="13" fill="#D4C49A"/><rect x="13" y="2" width="2" height="13" fill="#D4C49A"/><rect x="0" y="3" width="2" height="10" fill="#C09030"/><rect x="14" y="3" width="2" height="10" fill="#C09030"/><rect x="1" y="1" width="14" height="2" fill="#A07820"/><rect x="1" y="13" width="14" height="2" fill="#A07820"/><rect x="4" y="5" width="8" height="1" fill="#8B5010"/><rect x="4" y="7" width="8" height="1" fill="#8B5010"/><rect x="4" y="9" width="6" height="1" fill="#8B5010"/></symbol>
+<symbol id="s-heart-full" viewBox="0 0 16 16"><rect x="1" y="4" width="4" height="1" fill="#E74C3C"/><rect x="5" y="3" width="2" height="1" fill="#E74C3C"/><rect x="7" y="2" width="2" height="1" fill="#E74C3C"/><rect x="9" y="3" width="2" height="1" fill="#E74C3C"/><rect x="11" y="4" width="4" height="1" fill="#E74C3C"/><rect x="1" y="5" width="14" height="5" fill="#E74C3C"/><rect x="2" y="10" width="12" height="2" fill="#E74C3C"/><rect x="4" y="12" width="8" height="2" fill="#E74C3C"/><rect x="6" y="14" width="4" height="1" fill="#E74C3C"/><rect x="2" y="5" width="2" height="2" fill="#FF8888"/></symbol>
+<symbol id="s-heart-empty" viewBox="0 0 16 16"><rect x="1" y="4" width="4" height="1" fill="#3A1010"/><rect x="5" y="3" width="2" height="1" fill="#3A1010"/><rect x="7" y="2" width="2" height="1" fill="#3A1010"/><rect x="9" y="3" width="2" height="1" fill="#3A1010"/><rect x="11" y="4" width="4" height="1" fill="#3A1010"/><rect x="1" y="5" width="14" height="5" fill="#3A1010"/><rect x="2" y="10" width="12" height="2" fill="#3A1010"/><rect x="4" y="12" width="8" height="2" fill="#3A1010"/><rect x="6" y="14" width="4" height="1" fill="#3A1010"/></symbol>
+<symbol id="s-rupee" viewBox="0 0 16 16"><rect x="5" y="1" width="6" height="2" fill="#44CC88"/><rect x="3" y="3" width="10" height="2" fill="#44CC88"/><rect x="2" y="5" width="12" height="4" fill="#44CC88"/><rect x="3" y="9" width="10" height="2" fill="#44CC88"/><rect x="5" y="11" width="6" height="2" fill="#44CC88"/><rect x="7" y="13" width="2" height="2" fill="#44CC88"/><rect x="3" y="5" width="2" height="2" fill="#88FFCC"/></symbol>
+<symbol id="s-pin" viewBox="0 0 16 16"><rect x="5" y="1" width="6" height="2" fill="#E74C3C"/><rect x="3" y="3" width="10" height="5" fill="#E74C3C"/><rect x="4" y="8" width="8" height="2" fill="#C0392B"/><rect x="5" y="10" width="6" height="2" fill="#C0392B"/><rect x="7" y="12" width="2" height="4" fill="#C0392B"/><rect x="5" y="4" width="3" height="3" fill="#FFAAAA"/></symbol>
+<symbol id="s-star" viewBox="0 0 16 16"><rect x="7" y="0" width="2" height="3" fill="#E8B84B"/><rect x="7" y="13" width="2" height="3" fill="#E8B84B"/><rect x="0" y="7" width="3" height="2" fill="#E8B84B"/><rect x="13" y="7" width="3" height="2" fill="#E8B84B"/><rect x="2" y="2" width="2" height="2" fill="#E8B84B"/><rect x="12" y="2" width="2" height="2" fill="#E8B84B"/><rect x="2" y="12" width="2" height="2" fill="#E8B84B"/><rect x="12" y="12" width="2" height="2" fill="#E8B84B"/><rect x="4" y="6" width="8" height="4" fill="#E8B84B"/><rect x="6" y="4" width="4" height="8" fill="#E8B84B"/><rect x="6" y="6" width="4" height="4" fill="#F5D98A"/></symbol>
+<symbol id="s-chest" viewBox="0 0 16 16"><rect x="1" y="6" width="14" height="8" fill="#8B6040"/><rect x="0" y="5" width="16" height="3" fill="#C09030"/><rect x="1" y="2" width="14" height="4" fill="#C09030"/><rect x="0" y="2" width="1" height="7" fill="#A07820"/><rect x="15" y="2" width="1" height="7" fill="#7A5010"/><rect x="6" y="7" width="4" height="3" fill="#E8B84B"/><rect x="7" y="6" width="2" height="5" fill="#E8B84B"/></symbol>
+<symbol id="s-owl" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="11" fill="#8B6040"/><rect x="2" y="5" width="1" height="7" fill="#6B4226"/><rect x="13" y="5" width="1" height="7" fill="#6B4226"/><rect x="1" y="4" width="3" height="4" fill="#A07820"/><rect x="12" y="4" width="3" height="4" fill="#A07820"/><rect x="4" y="5" width="3" height="3" fill="#F5EDD0"/><rect x="9" y="5" width="3" height="3" fill="#F5EDD0"/><rect x="5" y="6" width="2" height="2" fill="#0D1B3E"/><rect x="9" y="6" width="2" height="2" fill="#0D1B3E"/><rect x="5" y="6" width="1" height="1" fill="#7BA7F7"/><rect x="9" y="6" width="1" height="1" fill="#7BA7F7"/><rect x="6" y="9" width="4" height="2" fill="#E8B84B"/><rect x="7" y="8" width="2" height="1" fill="#E8B84B"/><rect x="3" y="13" width="4" height="2" fill="#6B4226"/><rect x="9" y="13" width="4" height="2" fill="#6B4226"/></symbol>
+<symbol id="s-hero" viewBox="0 0 16 16"><rect x="5" y="0" width="6" height="1" fill="#2D6A2D"/><rect x="4" y="1" width="8" height="2" fill="#4A9A4A"/><rect x="5" y="3" width="6" height="3" fill="#F5D0A0"/><rect x="4" y="4" width="1" height="2" fill="#F5D0A0"/><rect x="11" y="4" width="1" height="2" fill="#F5D0A0"/><rect x="6" y="5" width="1" height="1" fill="#2A1A0A"/><rect x="9" y="5" width="1" height="1" fill="#2A1A0A"/><rect x="7" y="6" width="2" height="1" fill="#CC8866"/><rect x="4" y="6" width="8" height="5" fill="#4A9A4A"/><rect x="3" y="7" width="1" height="4" fill="#F5D0A0"/><rect x="12" y="7" width="2" height="5" fill="#C8D8E8"/><rect x="4" y="11" width="4" height="5" fill="#8B4513"/><rect x="8" y="11" width="4" height="5" fill="#6B3413"/></symbol>
+<symbol id="s-wizard" viewBox="0 0 16 16"><rect x="7" y="0" width="2" height="1" fill="#4B7BEC"/><rect x="5" y="1" width="6" height="1" fill="#4B7BEC"/><rect x="4" y="2" width="8" height="2" fill="#4B7BEC"/><rect x="10" y="1" width="1" height="1" fill="#E8B84B"/><rect x="5" y="4" width="6" height="3" fill="#F5D0A0"/><rect x="4" y="5" width="1" height="2" fill="#F5D0A0"/><rect x="11" y="5" width="1" height="2" fill="#F5D0A0"/><rect x="6" y="6" width="1" height="1" fill="#2A1A0A"/><rect x="9" y="6" width="1" height="1" fill="#2A1A0A"/><rect x="7" y="7" width="2" height="1" fill="#CC8866"/><rect x="3" y="7" width="10" height="5" fill="#6644AA"/><rect x="2" y="8" width="1" height="4" fill="#F5D0A0"/><rect x="13" y="8" width="1" height="4" fill="#F5D0A0"/><rect x="15" y="5" width="1" height="4" fill="#FFDD88"/><rect x="4" y="12" width="8" height="4" fill="#6644AA"/><rect x="3" y="12" width="1" height="4" fill="#4433AA"/><rect x="12" y="12" width="1" height="4" fill="#4433AA"/></symbol>
+<symbol id="s-golem" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" fill="#778899"/><rect x="2" y="4" width="1" height="8" fill="#556677"/><rect x="13" y="4" width="1" height="8" fill="#445566"/><rect x="3" y="2" width="10" height="1" fill="#99AABB"/><rect x="1" y="7" width="2" height="3" fill="#556677"/><rect x="13" y="7" width="2" height="3" fill="#445566"/><rect x="5" y="5" width="2" height="3" fill="#0D1B3E"/><rect x="9" y="5" width="2" height="3" fill="#0D1B3E"/><rect x="5" y="5" width="1" height="1" fill="#4B7BEC"/><rect x="9" y="5" width="1" height="1" fill="#4B7BEC"/><rect x="6" y="9" width="4" height="1" fill="#E8B84B"/><rect x="4" y="13" width="4" height="3" fill="#556677"/><rect x="8" y="13" width="4" height="3" fill="#445566"/><rect x="7" y="1" width="2" height="2" fill="#E8B84B" opacity=".7"/></symbol>
+<symbol id="s-torch" viewBox="0 0 16 16"><rect x="6" y="8" width="4" height="7" fill="#6B4226"/><rect x="5" y="7" width="6" height="1" fill="#8B6040"/><rect x="6" y="4" width="4" height="4" fill="#E8B84B"/><rect x="5" y="5" width="1" height="3" fill="#E8B84B"/><rect x="10" y="5" width="1" height="3" fill="#E8B84B"/><rect x="7" y="2" width="2" height="3" fill="#FF8844"/><rect x="8" y="0" width="1" height="2" fill="#FFEEAA"/></symbol>
+<symbol id="s-people" viewBox="0 0 16 16"><rect x="2" y="1" width="4" height="3" fill="#F5D0A0"/><rect x="1" y="4" width="6" height="5" fill="#4B7BEC"/><rect x="2" y="9" width="2" height="5" fill="#2A4070"/><rect x="4" y="9" width="2" height="5" fill="#1A3060"/><rect x="10" y="1" width="4" height="3" fill="#F5D0A0"/><rect x="9" y="4" width="6" height="5" fill="#44AA44"/><rect x="10" y="9" width="2" height="5" fill="#226622"/><rect x="12" y="9" width="2" height="5" fill="#115511"/></symbol>
+<symbol id="s-brain" viewBox="0 0 16 16"><rect x="4" y="2" width="8" height="2" fill="#CC88BB"/><rect x="2" y="4" width="12" height="7" fill="#CC88BB"/><rect x="1" y="5" width="2" height="5" fill="#CC88BB"/><rect x="13" y="5" width="2" height="5" fill="#CC88BB"/><rect x="3" y="11" width="10" height="2" fill="#CC88BB"/><rect x="4" y="13" width="3" height="2" fill="#CC88BB"/><rect x="9" y="13" width="3" height="2" fill="#CC88BB"/><rect x="4" y="5" width="1" height="3" fill="#FF99DD"/><rect x="7" y="4" width="1" height="4" fill="#AA6699"/><rect x="10" y="5" width="1" height="3" fill="#FF99DD"/><rect x="5" y="7" width="4" height="1" fill="#AA6699"/></symbol>
+<symbol id="s-lightbulb" viewBox="0 0 16 16"><rect x="5" y="1" width="6" height="2" fill="#FFDD44"/><rect x="3" y="3" width="10" height="5" fill="#FFDD44"/><rect x="2" y="4" width="1" height="3" fill="#FFDD44"/><rect x="13" y="4" width="1" height="3" fill="#FFDD44"/><rect x="4" y="8" width="8" height="2" fill="#FFDD44"/><rect x="5" y="10" width="6" height="2" fill="#CCAA22"/><rect x="6" y="12" width="4" height="2" fill="#CCAA22"/><rect x="6" y="14" width="4" height="2" fill="#888"/><rect x="5" y="4" width="2" height="2" fill="#FFEEAA"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="nav-logo"><svg width="18" height="18"><use href="#s-triforce"/></svg> AI SCHOOL<span style="color:var(--hyrule)">.</span>LEIPZIG</div>
+  <div class="nav-links">
+    <a href="#about" onclick="goTo('about',event)" class="active" id="nav-about"><svg width="11" height="11"><use href="#s-scroll"/></svg><span id="nl-about">ÜBER UNS</span></a>
+    <a href="#events" onclick="goTo('events',event)" id="nav-events"><svg width="11" height="11"><use href="#s-torch"/></svg><span id="nl-events">EVENTS</span></a>
+    <a href="#booking" onclick="goTo('booking',event)" id="nav-booking"><svg width="11" height="11"><use href="#s-chest"/></svg><span id="nl-booking">ANMELDEN</span></a>
+    <a href="#formats" onclick="goTo('formats',event)" id="nav-formats"><svg width="11" height="11"><use href="#s-sword"/></svg><span id="nl-formats">FORMATE</span></a>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</nav>
+
+<div id="hero">
+  <canvas id="starCanvas" style="position:absolute;inset:0;z-index:1;pointer-events:none"></canvas>
+  <svg style="position:absolute;bottom:0;left:0;right:0;z-index:2;display:block" viewBox="0 0 800 110" preserveAspectRatio="none">
+    <polygon points="0,110 70,35 130,70 210,15 300,65 410,5 490,55 570,25 650,65 730,20 800,50 800,110" fill="#0A1530"/>
+    <polygon points="0,110 0,75 70,35 130,70 210,15 300,65" fill="#0D1B3E"/>
+    <polygon points="410,5 490,55 570,25 650,65 730,20 800,50 800,110 410,110" fill="#0D1B3E"/>
+    <rect x="207" y="24" width="4" height="5" fill="#E8B84B" opacity=".6"/>
+    <rect x="565" y="35" width="4" height="5" fill="#E8B84B" opacity=".5"/>
+  </svg>
+  <div class="hero-chars">
+    <div class="char-item"><svg class="pixel-char" width="42" height="42" style="--spd:.9s"><use href="#s-hero" width="42" height="42"/></svg><span class="char-label">ANFÄNGER</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg width="46" height="46" style="filter:drop-shadow(0 0 5px rgba(232,184,75,.6));position:relative;z-index:3"><use href="#s-triforce" width="46" height="46"/></svg></div>
+    <div class="char-item"><svg class="pixel-char" width="42" height="42" style="--spd:1.15s"><use href="#s-wizard" width="42" height="42"/></svg><span class="char-label">EXPERTE</span></div>
+    <div class="char-item"><svg class="pixel-char" width="42" height="42" style="--spd:.75s"><use href="#s-golem" width="42" height="42"/></svg><span class="char-label">KI-NERD</span></div>
+  </div>
+  <h1 class="hero-title" id="hero-title">AI SCHOOL LEIPZIG<br>KI GEMEINSAM LERNEN</h1>
+  <p class="hero-sub" id="hero-sub">Generative KI verstehen. Anwenden. Gestalten. <span class="blink">▮</span></p>
+  <div class="hero-badges">
+    <span class="badge badge-gold"><svg width="11" height="11"><use href="#s-people"/></svg><span id="hb1">68 MITGLIEDER</span></span>
+    <span class="badge badge-forest"><svg width="11" height="11"><use href="#s-star"/></svg><span id="hb2">4.7 STERNE</span></span>
+    <span class="badge badge-hyrule"><svg width="11" height="11"><use href="#s-shield"/></svg><span id="hb3">LEIPZIG · DE</span></span>
+  </div>
+  <div class="hearts-row" id="hearts-row"></div>
+  <a href="https://www.meetup.com/ai-school-leipzig/events/" target="_blank" class="btn btn-gold" style="z-index:3;position:relative" id="hero-btn">
+    <svg width="10" height="10" style="vertical-align:middle;margin-right:5px"><use href="#s-sword"/></svg><span id="hero-btn-txt">QUEST STARTEN ↗</span>
+  </a>
+</div>
+
+<main>
+
+<section id="about">
+  <h2 class="section-title"><span id="sec-about">ÜBER DIE AI SCHOOL</span><div class="section-divider"></div></h2>
+  <div class="about-grid">
+    <div class="card">
+      <div class="card-header"><span style="display:flex;align-items:center;gap:7px"><svg width="11" height="11"><use href="#s-scroll"/></svg><span id="card-mission-title">MISSION</span></span><div class="triforce-dots"><div class="tdot g"></div><div class="tdot r"></div><div class="tdot b"></div></div></div>
+      <p id="about-text" style="font-family:'VT323',monospace;font-size:16px;line-height:1.7;color:var(--brown);margin-bottom:16px">Bist du neugierig auf generative KI und möchtest mehr als nur an der Oberfläche kratzen? Dieses Meetup ist für alle, die LLMs nicht nur verstehen, sondern aktiv anwenden wollen — privat oder im Beruf. Wir bauen eine lokale Community in Leipzig auf!</p>
+      <div class="stat-bar-wrap"><div class="stat-label" id="stat1l">MITGLIEDER</div><div class="stat-bar"><div class="stat-fill" style="width:68%;background:var(--hyrule)"></div><span class="stat-val">68</span></div></div>
+      <div class="stat-bar-wrap"><div class="stat-label" id="stat2l">EVENTS BISHER</div><div class="stat-bar"><div class="stat-fill" style="width:30%;background:var(--forest)"></div><span class="stat-val">3</span></div></div>
+      <div class="stat-bar-wrap"><div class="stat-label" id="stat3l">BEWERTUNG</div><div class="stat-bar"><div class="stat-fill" style="width:94%;background:var(--gold-dark)"></div><span class="stat-val">4.7/5</span></div></div>
+      <div style="margin-top:14px;display:flex;align-items:center;gap:8px"><svg width="14" height="14"><use href="#s-rupee"/></svg><span style="font-size:6px;color:var(--brown)" id="rupee-label">KOSTENLOS · OFFEN FÜR ALLE</span></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span style="display:flex;align-items:center;gap:7px"><svg width="11" height="11"><use href="#s-owl"/></svg><span id="card-team-title">ORGANISATOREN</span></span><div class="triforce-dots"><div class="tdot g"></div><div class="tdot r"></div><div class="tdot b"></div></div></div>
+      <div class="team-grid">
+        <div class="team-card"><svg width="40" height="40" style="display:block;margin:0 auto"><use href="#s-wizard"/></svg><div class="team-name">Alex Drestl</div><div class="team-role" id="role1">Hauptorganisator</div></div>
+        <div class="team-card"><svg width="40" height="40" style="display:block;margin:0 auto"><use href="#s-hero"/></svg><div class="team-name">+ 2 weitere</div><div class="team-role" id="role2">Co-Orga</div></div>
+      </div>
+      <p style="font-family:'VT323',monospace;font-size:14px;color:var(--brown);line-height:1.8;margin-top:14px">
+        <svg width="11" height="11" style="vertical-align:middle"><use href="#s-pin"/></svg> ldeencampus by Lecos<br>
+        &nbsp;&nbsp;Prager Str. 2, 04103 Leipzig<br><br>
+        <svg width="11" height="11" style="vertical-align:middle"><use href="#s-shield"/></svg> LinkedIn: AI School Leipzig Group
+      </p>
+    </div>
+  </div>
+  <div style="margin-top:20px">
+    <div class="card">
+      <div class="card-header"><span style="display:flex;align-items:center;gap:7px"><svg width="11" height="11"><use href="#s-star"/></svg><span id="card-expect-title">WAS DICH ERWARTET</span></span><div class="triforce-dots"><div class="tdot g"></div><div class="tdot r"></div><div class="tdot b"></div></div></div>
+      <div class="feat-grid">
+        <div class="feat-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><svg width="14" height="14"><use href="#s-people"/></svg><span style="font-size:7px;color:var(--night)" id="feat1-title">GEMEINSAM LERNEN</span></div><p style="font-family:'VT323',monospace;font-size:14px;color:var(--brown);line-height:1.4" id="feat1-text">Wir erschließen uns zusammen Funktionsweisen und Potenziale aktueller KI-Modelle.</p></div>
+        <div class="feat-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><svg width="14" height="14"><use href="#s-torch"/></svg><span style="font-size:7px;color:var(--night)" id="feat2-title">AKTUELLE NEWS</span></div><p style="font-family:'VT323',monospace;font-size:14px;color:var(--brown);line-height:1.4" id="feat2-text">Wir bleiben am Ball, beleuchten aktuelle KI-Entwicklungen und diskutieren gemeinsam.</p></div>
+        <div class="feat-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><svg width="14" height="14"><use href="#s-sword"/></svg><span style="font-size:7px;color:var(--night)" id="feat3-title">ECHTE USE CASES</span></div><p style="font-family:'VT323',monospace;font-size:14px;color:var(--brown);line-height:1.4" id="feat3-text">Weg von der Theorie — wie KI in Branchen und im Alltag wirklich Mehrwert stiftet.</p></div>
+        <div class="feat-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><svg width="14" height="14"><use href="#s-lightbulb"/></svg><span style="font-size:7px;color:var(--night)" id="feat4-title">IDEENSCHMIEDE</span></div><p style="font-family:'VT323',monospace;font-size:14px;color:var(--brown);line-height:1.4" id="feat4-text">In interaktiven Formaten entwickeln wir, wie LLMs konkrete Probleme lösen können.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <h2 class="section-title"><span id="sec-events">EVENTS & QUESTS</span><div class="section-divider"></div></h2>
+  <div style="margin-bottom:10px;display:flex;align-items:center;gap:10px">
+    <span style="font-size:8px;color:var(--gold)" id="lbl-upcoming">NÄCHSTE VERANSTALTUNG</span>
+    <span class="today-badge" id="today-badge">● HEUTE!</span>
+  </div>
+  <div class="events-list">
+    <div class="event-card" style="border-color:var(--gold-dark);box-shadow:6px 6px 0 var(--gold-dark)">
+      <div class="event-date-block" style="background:var(--crimson)"><div class="event-day">19</div><div class="event-month">MRZ</div></div>
+      <div class="event-body">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+          <div class="event-name" id="ev1-name">#03 — Wir programmieren mit ChatGPT! Oder doch nicht?</div>
+          <span class="today-badge">17:30 UHR</span>
+        </div>
+        <div class="event-meta"><svg width="10" height="10" style="vertical-align:middle"><use href="#s-pin"/></svg> ldeencampus by Lecos, Prager Str. 2, Leipzig &nbsp;·&nbsp; <svg width="10" height="10" style="vertical-align:middle"><use href="#s-rupee"/></svg> Kostenlos</div>
+        <div class="event-desc" id="ev1-desc">Genug geredet — wir werden praktisch! Live-Coding in Gruppen mit ChatGPT, danach Vergleich mit Lovable. Notebook &amp; Netzteil mitbringen!</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <span class="event-tag tag-ws"><svg width="9" height="9"><use href="#s-scroll"/></svg><span id="ev1-tag">CO-LEARNING</span></span>
+          <span class="event-tag tag-ws"><svg width="9" height="9"><use href="#s-people"/></svg>15 angemeldet</span>
+        </div>
+      </div>
+      <div class="event-action">
+        <a href="https://www.meetup.com/ai-school-leipzig/events/313607157/" target="_blank" class="btn btn-gold btn-sm" id="ev1-btn">ANMELDEN ↗</a>
+      </div>
+    </div>
+    <div style="margin-top:20px;margin-bottom:8px"><span style="font-size:8px;color:var(--gold-dark)" id="lbl-past">VERGANGENE QUESTS</span></div>
+    <div class="event-card" style="opacity:.8">
+      <div class="event-date-block" style="background:var(--night-light)"><div class="event-day">19</div><div class="event-month">FEB</div></div>
+      <div class="event-body">
+        <div class="event-name" id="ev2-name">#02 — Grundlagen: ChatGPT &amp; Grenzen beim Programmieren</div>
+        <div class="event-meta"><svg width="10" height="10" style="vertical-align:middle"><use href="#s-pin"/></svg> F&amp;P GmbH, Floßplatz 6, Leipzig &nbsp;·&nbsp; <svg width="10" height="10" style="vertical-align:middle"><use href="#s-rupee"/></svg> Kostenlos</div>
+        <span class="event-tag tag-past"><svg width="9" height="9"><use href="#s-owl"/></svg><span id="ev2-tag">14 TEILNEHMER</span></span>
+      </div>
+      <div class="event-action"><a href="https://www.meetup.com/ai-school-leipzig/events/313201986/" target="_blank" class="btn btn-night btn-sm" style="font-size:5px">RECAP ↗</a></div>
+    </div>
+    <div class="event-card" style="opacity:.65">
+      <div class="event-date-block" style="background:var(--night-light)"><div class="event-day">22</div><div class="event-month">JAN</div></div>
+      <div class="event-body">
+        <div class="event-name" id="ev3-name">#01 — AI School Leipzig · Kick-Off</div>
+        <div class="event-meta"><svg width="10" height="10" style="vertical-align:middle"><use href="#s-pin"/></svg> ldeencampus by Lecos, Prager Str. 2, Leipzig &nbsp;·&nbsp; <svg width="10" height="10" style="vertical-align:middle"><use href="#s-rupee"/></svg> Kostenlos</div>
+        <span class="event-tag tag-past"><svg width="9" height="9"><use href="#s-owl"/></svg><span id="ev3-tag">10 TEILNEHMER</span></span>
+      </div>
+      <div class="event-action"><a href="https://www.meetup.com/ai-school-leipzig/events/312365678/" target="_blank" class="btn btn-night btn-sm" style="font-size:5px">RECAP ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <h2 class="section-title"><span id="sec-booking">TERMIN ANMELDEN</span><div class="section-divider"></div></h2>
+  <div class="notice"><svg width="16" height="16" style="flex-shrink:0;margin-top:1px"><use href="#s-owl"/></svg><span id="notice-text">Hoot! Das nächste Event ist HEUTE (19. März, 17:30 Uhr) im ldeencampus — trag dich ein, Held!</span></div>
+
+  <!-- PRIMARY CTA: Meetup -->
+  <div class="card" style="margin-bottom:20px;text-align:center">
+    <div class="card-header"><span style="display:flex;align-items:center;gap:7px"><svg width="11" height="11"><use href="#s-triforce"/></svg><span id="meetup-cta-title">OFFIZIELL ANMELDEN VIA MEETUP</span></span><div class="triforce-dots"><div class="tdot g"></div><div class="tdot r"></div><div class="tdot b"></div></div></div>
+    <p style="font-family:'VT323',monospace;font-size:16px;color:var(--brown);line-height:1.7;margin-bottom:20px" id="meetup-cta-text">
+      Anmeldungen laufen über Meetup.com — kostenlos, sicher, und du bekommst automatisch Erinnerungen und Updates zum Event.
+    </p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="https://www.meetup.com/ai-school-leipzig/events/313607157/" target="_blank" class="btn btn-gold">
+        <svg width="10" height="10" style="vertical-align:middle;margin-right:6px"><use href="#s-sword"/></svg>
+        <span id="meetup-btn-upcoming">#03 ANMELDEN (19. MRZ) ↗</span>
+      </a>
+      <a href="https://www.meetup.com/ai-school-leipzig/events/" target="_blank" class="btn btn-forest">
+        <svg width="10" height="10" style="vertical-align:middle;margin-right:6px"><use href="#s-scroll"/></svg>
+        <span id="meetup-btn-all">ALLE EVENTS ANSEHEN ↗</span>
+      </a>
+      <a href="https://www.meetup.com/ai-school-leipzig/" target="_blank" class="btn btn-night">
+        <svg width="10" height="10" style="vertical-align:middle;margin-right:6px"><use href="#s-people"/></svg>
+        <span id="meetup-btn-join">COMMUNITY BEITRETEN ↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- SECONDARY: local interest list -->
+  <div class="booking-grid">
+    <div class="card">
+      <div class="card-header"><span style="display:flex;align-items:center;gap:7px"><svg width="11" height="11"><use href="#s-chest"/></svg><span id="form-title">INTERESSE VORMERKEN</span></span><div class="triforce-dots"><div class="tdot g"></div><div class="tdot r"></div><div class="tdot b"></div></div></div>
+      <div style="font-family:'VT323',monospace;font-size:13px;color:var(--brown);margin-bottom:12px;padding:8px;background:rgba(232,184,75,.1);border:2px solid var(--gold-dark)" id="form-hint">
+        <svg width="10" height="10" style="vertical-align:middle"><use href="#s-owl"/></svg>
+        Nur zur lokalen Vormerkung — offizielle Anmeldung bitte über Meetup oben!
+      </div>
+      <div class="form-group"><label class="form-label" id="lbl-name">DEIN NAME</label><input type="text" class="form-input" id="inp-name" placeholder="Link von Leipzig"></div>
+      <div class="form-group"><label class="form-label" id="lbl-email">E-MAIL</label><input type="email" class="form-input" id="inp-email" placeholder="held@ki-school.de"></div>
+      <div class="form-group"><label class="form-label" id="lbl-event">VERANSTALTUNG</label><select class="form-select" id="inp-event"><option>#03 — ChatGPT Coding (19. März)</option><option>Nächstes Event (TBD)</option></select></div>
+      <div class="form-group"><label class="form-label" id="lbl-date">DATUM</label><input type="date" class="form-input" id="inp-date"></div>
+      <button class="btn btn-forest" style="width:100%;text-align:center;margin-top:6px" onclick="addBooking()" id="btn-book"><svg width="10" height="10" style="vertical-align:middle;margin-right:5px"><use href="#s-star"/></svg><span id="btn-book-txt">VORMERKEN</span></button>
+    </div>
+    <div class="card">
+      <div class="card-header"><span style="display:flex;align-items:center;gap:7px"><svg width="11" height="11"><use href="#s-scroll"/></svg><span id="list-title">MEINE ANMELDUNGEN</span></span><div class="triforce-dots"><div class="tdot g"></div><div class="tdot r"></div><div class="tdot b"></div></div></div>
+      <div class="booking-list" id="bookingList"></div>
+      <div id="no-bookings" style="font-family:'VT323',monospace;font-size:16px;color:#5a6e88;text-align:center;padding:24px"><svg width="32" height="32" style="display:block;margin:0 auto 10px;opacity:.4"><use href="#s-owl"/></svg><span id="no-book-text">Noch keine Anmeldungen.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="formats">
+  <h2 class="section-title"><span id="sec-formats">LERNFORMATE & COMMUNITY</span><div class="section-divider"></div></h2>
+  <div class="formats-grid">
+    <div class="format-card"><div class="format-hdr"><div class="format-icon"><svg width="30" height="30"><use href="#s-scroll"/></svg></div><div><div class="format-title" id="f1-title">Co-Learning Sessions</div><div style="font-size:5px;color:var(--brown);margin-top:4px">★ ALLE LEVEL</div></div></div><div class="format-body"><p class="format-desc" id="f1-desc">Gemeinsames Erkunden von LLMs — ChatGPT, Claude &amp; Co. Hands-on, praxisnah, offen für alle Kenntnisstufen.</p><div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:7px;color:var(--forest);display:flex;align-items:center;gap:4px"><svg width="10" height="10"><use href="#s-rupee"/></svg>KOSTENLOS</span><button class="btn btn-forest btn-sm" onclick="openBookingModal('Co-Learning','nächstes Event')" id="f1-btn">MITMACHEN</button></div></div></div>
+    <div class="format-card"><div class="format-hdr"><div class="format-icon" style="background:var(--sand)"><svg width="30" height="30"><use href="#s-brain"/></svg></div><div><div class="format-title" id="f2-title">KI-News & Diskussion</div><div style="font-size:5px;color:var(--brown);margin-top:4px">★ ALLE LEVEL</div></div></div><div class="format-body"><p class="format-desc" id="f2-desc">Aktuelle Entwicklungen aus der KI-Welt — gemeinsam besprechen, was es für uns bedeutet.</p><div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:7px;color:var(--forest);display:flex;align-items:center;gap:4px"><svg width="10" height="10"><use href="#s-rupee"/></svg>KOSTENLOS</span><button class="btn btn-forest btn-sm" onclick="openBookingModal('KI-News Session','nächstes Event')" id="f2-btn">MITMACHEN</button></div></div></div>
+    <div class="format-card"><div class="format-hdr"><div class="format-icon" style="background:var(--night-light)"><svg width="30" height="30"><use href="#s-lightbulb"/></svg></div><div><div class="format-title" id="f3-title">Use Case Workshop</div><div style="font-size:5px;color:var(--brown);margin-top:4px">★★ PRAXIS</div></div></div><div class="format-body"><p class="format-desc" id="f3-desc">Wir analysieren echte Anwendungsfälle und entwickeln in Gruppen Konzepte, wie KI Probleme löst.</p><div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:7px;color:var(--forest);display:flex;align-items:center;gap:4px"><svg width="10" height="10"><use href="#s-rupee"/></svg>KOSTENLOS</span><button class="btn btn-hyrule btn-sm" onclick="openBookingModal('Use Case Workshop','nächstes Event')" id="f3-btn">MITMACHEN</button></div></div></div>
+    <div class="format-card"><div class="format-hdr"><div class="format-icon" style="background:var(--night-mid)"><svg width="30" height="30"><use href="#s-people"/></svg></div><div><div class="format-title" id="f4-title">Community &amp; Austausch</div><div style="font-size:5px;color:var(--brown);margin-top:4px">★ OFFEN</div></div></div><div class="format-body"><p class="format-desc" id="f4-desc">Vernetze dich mit KI-Enthusiasten in Leipzig. Austausch auf Augenhöhe — egal ob Anfänger oder Profi.</p><div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:7px;color:var(--forest);display:flex;align-items:center;gap:4px"><svg width="10" height="10"><use href="#s-rupee"/></svg>KOSTENLOS</span><a href="https://www.meetup.com/ai-school-leipzig/" target="_blank" class="btn btn-night btn-sm" id="f4-btn">BEITRETEN ↗</a></div></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div style="display:flex;justify-content:center;gap:12px;margin-bottom:14px"><svg width="18" height="18"><use href="#s-triforce"/></svg><svg width="18" height="18"><use href="#s-sword"/></svg><svg width="18" height="18"><use href="#s-shield"/></svg><svg width="18" height="18"><use href="#s-owl"/></svg><svg width="18" height="18"><use href="#s-rupee"/></svg><svg width="18" height="18"><use href="#s-triforce"/></svg></div>
+  <div class="footer-logo">AI SCHOOL LEIPZIG</div>
+  <div class="footer-text" id="footer-text">ldeencampus by Lecos · Prager Str. 2, 04103 Leipzig<br>meetup.com/ai-school-leipzig · LinkedIn: AI School Leipzig</div>
+  <div class="footer-links">
+    <a href="https://www.meetup.com/ai-school-leipzig/" target="_blank" id="fl1">Meetup</a>
+    <a href="https://www.linkedin.com/groups/16063021/" target="_blank" id="fl2">LinkedIn</a>
+    <a href="#booking" id="fl3">Anmelden</a>
+    <a href="#" id="fl4">Impressum</a>
+  </div>
+  <div style="margin-top:14px;font-size:6px;color:#1e3050" id="footer-copy">© 2025 AI SCHOOL LEIPZIG · KI GEMEINSAM LERNEN · IT'S DANGEROUS TO LEARN ALONE!</div>
+</footer>
+
+<div class="modal-overlay" id="bookingModal"><div class="modal"><div class="card-header" style="margin:0 0 16px;padding:10px 14px"><span style="display:flex;align-items:center;gap:7px"><svg width="11" height="11"><use href="#s-chest"/></svg><span id="modal-title-txt">QUEST ANNEHMEN</span></span><div class="triforce-dots"><div class="tdot g"></div><div class="tdot r"></div><div class="tdot b"></div></div></div><p class="modal-text" id="modal-body">...</p><div class="modal-actions"><button class="btn btn-night btn-sm" onclick="closeModal()" id="modal-cancel">ABBRECHEN</button><button class="btn btn-gold btn-sm" onclick="confirmBookingFromModal()" id="modal-confirm">✔ BESTÄTIGEN</button></div></div></div>
+<div class="modal-overlay" id="cancelModal"><div class="modal"><div class="card-header" style="margin:0 0 16px;padding:10px 14px;background:var(--crimson);border-color:var(--gold-dark)"><span style="display:flex;align-items:center;gap:7px"><svg width="11" height="11" style="filter:brightness(10)"><use href="#s-sword"/></svg><span id="cancel-title-txt">STORNIEREN?</span></span><div class="triforce-dots"><div class="tdot g"></div><div class="tdot r"></div><div class="tdot b"></div></div></div><p class="modal-text" id="cancel-body">...</p><div class="modal-actions"><button class="btn btn-forest btn-sm" onclick="closeCancelModal()" id="cancel-cancel">ZURÜCK</button><button class="btn btn-crimson btn-sm" onclick="confirmCancel()" id="cancel-confirm">✖ STORNIEREN</button></div></div></div>
+<div class="toast" id="toast"><svg width="12" height="12" style="vertical-align:middle;margin-right:6px"><use href="#s-chest"/></svg><span id="toast-txt">ANMELDUNG ERFOLGREICH!</span></div>
+
+<script>
+let lang='de',bookings=[],cancelIndex=-1,modalEventName='',modalEventDate='';
+const T={
+  de:{'hero-title':'AI SCHOOL LEIPZIG<br>KI GEMEINSAM LERNEN','hero-sub':'Generative KI verstehen. Anwenden. Gestalten. ','hero-btn-txt':'QUEST STARTEN ↗','hb1':'68 MITGLIEDER','hb2':'4.7 STERNE','hb3':'LEIPZIG · DE','sec-about':'ÜBER DIE AI SCHOOL','sec-events':'EVENTS & QUESTS','sec-booking':'TERMIN ANMELDEN','sec-formats':'LERNFORMATE & COMMUNITY','card-mission-title':'MISSION','card-team-title':'ORGANISATOREN','about-text':'Bist du neugierig auf generative KI und möchtest mehr als nur an der Oberfläche kratzen? Dieses Meetup ist für alle, die LLMs nicht nur verstehen, sondern aktiv anwenden wollen — privat oder im Beruf. Wir bauen eine lokale Community in Leipzig auf!','stat1l':'MITGLIEDER','stat2l':'EVENTS BISHER','stat3l':'BEWERTUNG','rupee-label':'KOSTENLOS · OFFEN FÜR ALLE','role1':'Hauptorganisator','role2':'Co-Orga','card-expect-title':'WAS DICH ERWARTET','feat1-title':'GEMEINSAM LERNEN','feat2-title':'AKTUELLE NEWS','feat3-title':'ECHTE USE CASES','feat4-title':'IDEENSCHMIEDE','feat1-text':'Wir erschließen uns zusammen Funktionsweisen und Potenziale aktueller KI-Modelle.','feat2-text':'Wir bleiben am Ball, beleuchten aktuelle KI-Entwicklungen und diskutieren gemeinsam.','feat3-text':'Weg von der Theorie — wie KI in Branchen und im Alltag wirklich Mehrwert stiftet.','feat4-text':'In interaktiven Formaten entwickeln wir, wie LLMs konkrete Probleme lösen können.','lbl-upcoming':'NÄCHSTE VERANSTALTUNG','today-badge':'● HEUTE!','ev1-name':'#03 — Wir programmieren mit ChatGPT! Oder doch nicht?','ev1-desc':'Genug geredet — wir werden praktisch! Live-Coding in Gruppen mit ChatGPT, danach Vergleich mit Lovable. Notebook & Netzteil mitbringen!','ev1-tag':'CO-LEARNING','ev1-btn':'ANMELDEN','lbl-past':'VERGANGENE QUESTS','ev2-name':'#02 — Grundlagen: ChatGPT & Grenzen beim Programmieren','ev2-tag':'14 TEILNEHMER','ev3-name':'#01 — AI School Leipzig · Kick-Off','ev3-tag':'10 TEILNEHMER','notice-text':'Hoot! Das nächste Event ist HEUTE (19. März, 17:30 Uhr) im ldeencampus — trag dich ein, Held!','form-title':'INTERESSE VORMERKEN','lbl-name':'DEIN NAME','lbl-email':'E-MAIL','lbl-event':'VERANSTALTUNG','lbl-date':'DATUM','btn-book-txt':'VORMERKEN','meetup-cta-title':'OFFIZIELL ANMELDEN VIA MEETUP','meetup-cta-text':'Anmeldungen laufen über Meetup.com — kostenlos, sicher, und du bekommst automatisch Erinnerungen und Updates zum Event.','meetup-btn-upcoming':'#03 ANMELDEN (19. MRZ) ↗','meetup-btn-all':'ALLE EVENTS ANSEHEN ↗','meetup-btn-join':'COMMUNITY BEITRETEN ↗','form-hint':'Nur zur lokalen Vormerkung — offizielle Anmeldung bitte über Meetup oben!','list-title':'MEINE ANMELDUNGEN','no-book-text':'Noch keine Anmeldungen.','f1-title':'Co-Learning Sessions','f2-title':'KI-News & Diskussion','f3-title':'Use Case Workshop','f4-title':'Community & Austausch','f1-desc':'Gemeinsames Erkunden von LLMs — ChatGPT, Claude & Co. Hands-on, offen für alle.','f2-desc':'Aktuelle KI-Entwicklungen — gemeinsam besprechen, was es für uns bedeutet.','f3-desc':'Echte Use Cases analysieren und Konzepte entwickeln, wie KI Probleme löst.','f4-desc':'Vernetze dich mit KI-Enthusiasten in Leipzig. Austausch auf Augenhöhe.','footer-text':'ldeencampus by Lecos · Prager Str. 2, 04103 Leipzig<br>meetup.com/ai-school-leipzig · LinkedIn: AI School Leipzig','footer-copy':"© 2025 AI SCHOOL LEIPZIG · KI GEMEINSAM LERNEN · IT'S DANGEROUS TO LEARN ALONE!",'fl1':'Meetup','fl2':'LinkedIn','fl3':'Anmelden','fl4':'Impressum','modal-title-txt':'QUEST ANNEHMEN','modal-cancel':'ABBRECHEN','modal-confirm':'✔ BESTÄTIGEN','cancel-title-txt':'STORNIEREN?','cancel-cancel':'ZURÜCK','cancel-confirm':'✖ STORNIEREN','nl-about':'ÜBER UNS','nl-events':'EVENTS','nl-booking':'ANMELDEN','nl-formats':'FORMATE','toast-txt':'ANMELDUNG ERFOLGREICH!','booked-status':'▲ AKTIV','cancel-status':'✖ STORNIERT','cancel-action':'STORNIEREN',modalBody:(e,d)=>`Möchtest du dich für <strong>${e}</strong> am <strong>${d}</strong> anmelden?`,cancelBody:'Bist du sicher? Die Anmeldung wird storniert.'},
+  en:{'hero-title':'AI SCHOOL LEIPZIG<br>LEARNING AI TOGETHER','hero-sub':'Understand Generative AI. Apply It. Shape the Future. ','hero-btn-txt':'START QUEST','hb1':'68 MEMBERS','hb2':'4.7 STARS','hb3':'LEIPZIG · DE','sec-about':'ABOUT AI SCHOOL','sec-events':'EVENTS & QUESTS','sec-booking':'REGISTER FOR EVENT','sec-formats':'LEARNING FORMATS','card-mission-title':'MISSION','card-team-title':'ORGANIZERS','about-text':"Curious about generative AI and want to go beyond the surface? This meetup is for everyone who wants to not just understand LLMs, but actively apply them — personally or professionally. We're building a local community in Leipzig!",'stat1l':'MEMBERS','stat2l':'EVENTS HELD','stat3l':'RATING','rupee-label':'FREE · OPEN TO ALL','role1':'Lead Organizer','role2':'Co-Organizers','card-expect-title':'WHAT TO EXPECT','feat1-title':'LEARNING TOGETHER','feat2-title':'LATEST NEWS','feat3-title':'REAL USE CASES','feat4-title':'IDEA FORGE','feat1-text':'We explore together how current AI models work and what potential they offer.','feat2-text':'We stay up to date on AI developments and discuss implications together.','feat3-text':'Beyond theory: how AI actually creates value in industries and daily life.','feat4-text':'In interactive formats, we develop how LLMs can solve concrete problems.','lbl-upcoming':'UPCOMING EVENT','today-badge':'● TODAY!','ev1-name':'#03 — We Code with ChatGPT! Or Maybe Not?','ev1-desc':"Enough talking — let's get hands-on! Live coding in groups with ChatGPT, then compare with Lovable. Bring laptop & charger!",'ev1-tag':'CO-LEARNING','ev1-btn':'REGISTER','lbl-past':'PAST QUESTS','ev2-name':'#02 — Basics: ChatGPT & Limits of Programming','ev2-tag':'14 ATTENDEES','ev3-name':'#01 — AI School Leipzig · Kick-Off','ev3-tag':'10 ATTENDEES','notice-text':'Hoot! Next event is TODAY (March 19, 5:30 PM) at ldeencampus — register now, hero!','form-title':'NOTE INTEREST','lbl-name':'YOUR NAME','lbl-email':'E-MAIL','lbl-event':'EVENT','lbl-date':'DATE','btn-book-txt':'SAVE NOTE','meetup-cta-title':'REGISTER OFFICIALLY VIA MEETUP','meetup-cta-text':'Registrations are handled via Meetup.com — free, secure, and you get automatic reminders and updates.','meetup-btn-upcoming':'#03 REGISTER (MAR 19) ↗','meetup-btn-all':'VIEW ALL EVENTS ↗','meetup-btn-join':'JOIN COMMUNITY ↗','form-hint':'Local note only — please register officially via Meetup above!','list-title':'MY REGISTRATIONS','no-book-text':'No registrations yet.','f1-title':'Co-Learning Sessions','f2-title':'AI News & Discussion','f3-title':'Use Case Workshop','f4-title':'Community & Networking','f1-desc':'Exploring LLMs — ChatGPT, Claude & co. together. Hands-on, open for all levels.','f2-desc':'Current AI developments — we discuss together what it means for us.','f3-desc':'Analyze real use cases and develop concepts for how AI can solve problems.','f4-desc':'Connect with AI enthusiasts in Leipzig. Exchange at eye level for everyone.','footer-text':'ldeencampus by Lecos · Prager Str. 2, 04103 Leipzig<br>meetup.com/ai-school-leipzig · LinkedIn: AI School Leipzig','footer-copy':"© 2025 AI SCHOOL LEIPZIG · LEARNING AI TOGETHER · IT'S DANGEROUS TO LEARN ALONE!",'fl1':'Meetup','fl2':'LinkedIn','fl3':'Register','fl4':'Imprint','modal-title-txt':'ACCEPT QUEST','modal-cancel':'CANCEL','modal-confirm':'✔ CONFIRM','cancel-title-txt':'CANCEL?','cancel-cancel':'GO BACK','cancel-confirm':'✖ CANCEL','nl-about':'ABOUT','nl-events':'EVENTS','nl-booking':'REGISTER','nl-formats':'FORMATS','toast-txt':'REGISTRATION SUCCESSFUL!','booked-status':'▲ ACTIVE','cancel-status':'✖ CANCELLED','cancel-action':'CANCEL',modalBody:(e,d)=>`Register for <strong>${e}</strong> on <strong>${d}</strong>?`,cancelBody:'Are you sure? Your registration will be cancelled.'}
+};
+function setLang(l){lang=l;document.getElementById('btn-de').classList.toggle('active',l==='de');document.getElementById('btn-en').classList.toggle('active',l==='en');const t=T[l];for(const[id,val] of Object.entries(t)){if(typeof val==='function')continue;const el=document.getElementById(id);if(!el)continue;el.innerHTML=val+(id==='hero-sub'?'<span class="blink">▮</span>':'')}renderBookings()}
+function goTo(id,e){if(e)e.preventDefault();document.getElementById(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));const el=document.getElementById('nav-'+id);if(el)el.classList.add('active')}
+function openBookingModal(name,date){modalEventName=name;modalEventDate=date;document.getElementById('modal-body').innerHTML=T[lang].modalBody(name,date);document.getElementById('bookingModal').classList.add('open')}
+function closeModal(){document.getElementById('bookingModal').classList.remove('open')}
+function confirmBookingFromModal(){closeModal();bookings.push({name:'Held',event:modalEventName,date:modalEventDate,status:'booked'});renderBookings();showToast()}
+function addBooking(){const name=document.getElementById('inp-name').value.trim()||'Held';const event=document.getElementById('inp-event').value;const date=document.getElementById('inp-date').value;if(!date){alert(lang==='de'?'Bitte Datum wählen.':'Please select a date.');return}bookings.push({name,event,date,status:'booked'});renderBookings();showToast();document.getElementById('inp-name').value='';document.getElementById('inp-date').value=''}
+function renderBookings(){const list=document.getElementById('bookingList');const noEl=document.getElementById('no-bookings');const t=T[lang];list.innerHTML='';if(!bookings.length){noEl.style.display='block';return}noEl.style.display='none';bookings.forEach((b,i)=>{const cancelled=b.status==='cancelled';const d=document.createElement('div');d.className='booking-item';d.innerHTML=`<div style="flex:1"><div class="booking-name" style="${cancelled?'text-decoration:line-through;color:#8899AA':''}">${b.event}</div><div class="booking-detail">${b.name} · ${b.date}</div></div><span class="booking-status${cancelled?' cancelled':''}">${cancelled?t['cancel-status']:t['booked-status']}</span>${!cancelled?`<button class="btn btn-crimson btn-sm" onclick="askCancel(${i})">${t['cancel-action']}</button>`:''}`; list.appendChild(d)})}
+function askCancel(i){cancelIndex=i;document.getElementById('cancel-body').innerHTML=T[lang].cancelBody;document.getElementById('cancelModal').classList.add('open')}
+function closeCancelModal(){document.getElementById('cancelModal').classList.remove('open');cancelIndex=-1}
+function confirmCancel(){if(cancelIndex>=0){bookings[cancelIndex].status='cancelled';renderBookings()}closeCancelModal()}
+function showToast(){const t=document.getElementById('toast');document.getElementById('toast-txt').textContent=T[lang]['toast-txt'];t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+(function(){const row=document.getElementById('hearts-row');for(let i=0;i<10;i++){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width','16');svg.setAttribute('height','16');svg.style.cssText='flex-shrink:0';const use=document.createElementNS('http://www.w3.org/2000/svg','use');use.setAttribute('href',i<8?'#s-heart-full':'#s-heart-empty');svg.appendChild(use);row.appendChild(svg)}})();
+(function(){const c=document.getElementById('starCanvas');const hero=document.getElementById('hero');function resize(){c.width=hero.offsetWidth;c.height=hero.offsetHeight;draw()}function draw(){const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);for(let i=0;i<90;i++){const x=(Math.sin(i*137.508)*0.5+0.5)*c.width;const y=(Math.cos(i*97.3)*0.5+0.5)*(c.height*0.72);const s=i%6===0?2:1;ctx.fillStyle=i%8===0?'#E8B84B':i%5===0?'#7BBFFF':'#FFFFFF';ctx.globalAlpha=0.25+(i%4)*0.12;ctx.fillRect(Math.round(x),Math.round(y),s,s)}ctx.globalAlpha=1}resize();window.addEventListener('resize',resize)})();
+document.getElementById('inp-date').value=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
